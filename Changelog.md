@@ -5,6 +5,48 @@ This page defines all the changes that were done in the API. There is a differen
 - [Pre 7.0.0 changes](Documentation/ChangeLogs/Pre%20700.md)
 - [Breaking changes](Documentation/ChangeLogs/BreakingChanges.md)
 
+## Changes in Zenya 7.9.0.2
+Change|Route|Remarks
+|--|--|--|
+Added | **POST** url_tokens | Issues a url token for a relative GET url. Passing the token as `?url_token=` on exactly that url authenticates the request as the current user, repeatedly, until it expires. The route's own authorization still applies.
+Added | **GET** cases/{case_id}/question_lists | Get the completed question lists linked to this case
+Added | **GET** cases/{case_id}/referenced_cases | Get the references of a case, newest first. A reference shows on both cases, each side with its own referenced_case_id. The list also contains the references of the cases merged into the case.
+Added | **GET** cases/{case_id}/scheduled_tasks | Get the i+Schedule task the case was created from
+Added | **GET** cases/{case_id}/state_change_requests/{state_change_request_id} | Get the status of a state change request
+Added | **GET** cases/attachments | Gets the attachments of cases, newest first. A case's list also contains the attachments of the cases merged into it. The file itself comes via the download routes.
+Added | **GET** cases/case_types/{case_type_id}/state_forms | Get the state forms of a case type
+Added | **GET** cases/case_types/{case_type_id}/state_forms/{state_form_id} | Get a state form of a case type
+Added | **GET** cases/case_types/{case_type_id}/transitions | Get the transitions of a case type
+Added | **GET**, **PATCH** cases/case_types/{case_type_id}/transitions/{transition_id} |
+Added | **GET** cases/classification_schemes/{classification_scheme_id} | Get a classification scheme
+Added | **GET** cases/correspondences | Gets the correspondences of cases, newest first. A case's list also contains the correspondences of the cases merged into it. Meetings are left out; they have their own route.
+Added | **GET** cases/correspondences/{correspondence_id} | Gets a correspondence of a case
+Added | **GET** cases/correspondences/{correspondence_id}/attachments/{attachment_id}/download | Downloads an attachment of a correspondence
+Added | **GET** cases/hyperlinks | Gets the hyperlinks of cases, newest first. A case's list also contains the hyperlinks of the cases merged into it.
+Added | **GET** cases/meetings | Gets the meetings of cases, newest first. A case's list also contains the meetings of the cases merged into it.
+Added | **GET** cases/meetings/{meeting_id} | Gets a meeting of a case
+Added | **GET** cases/meetings/{meeting_id}/attachments/{attachment_id}/download | Downloads an attachment of a meeting
+Added | **GET** cases/notes | Gets the notes of cases, newest first. A case's list also contains the notes of the cases merged into it.
+Added | **GET** cases/to_dos | Gets the to-dos of cases, ordered by to_do_id
+Added | **GET** documents/{document_id}/document_type/writing_instructions | Get the writing instructions of the document type of a document's published version
+Added | **PATCH** documents/{document_id}/v{version_number}/contents | Apply JSON Patch operations to the content of a draft modern document version
+Added | **GET** documents/{document_id}/v{version_number}/document_type/writing_instructions | Get the writing instructions of the document type of a specific document version
+Added | **GET**, **POST** documents/document_types/{document_type_id}/writing_instructions |
+Added | **DELETE**, **GET**, **PATCH** documents/document_types/{document_type_id}/writing_instructions/{writing_instruction_id} |
+Changed | **GET** organization_units | Added parameter include_admins
+Changed | **GET** organization_units/{organization_unit_id} | Added parameters include_admins, include_usage
+Changed | **GET** app_registrations | Added parameter is_public_system_app_registration
+Changed | **GET** cases | Added parameters include_co_owners, include_others_involved, include_similarity, parent_case_ids, parent_relation_types, roles, similar_to_case_id, sort_direction, sort_on
+Changed | **GET** cases/{case_id} | Added parameters include_analysis, include_co_owners, include_completed_what_to_do_actions, include_export_dates, include_others_involved, include_state_history
+Changed | **GET** cases/case_types/{case_type_id} | Added parameter include_section_permissions
+Changed | **GET** cases/case_types/{case_type_id}/permissions | Added parameter include_preferred
+Changed | **GET** cases/to_dos/{to_do_id} | Added parameters include_descriptions, include_resolved_actors, include_titles. Removed parameters include_description_translations, include_resolved_actor_users, include_title_translations
+Changed | **GET** cases/case_types/{case_type_id}/states | Added parameters include_descriptions, include_titles, include_what_to_do_definition
+<!-- Changed | **DELETE** risks/{risk_id}/actions/{action_id} | Added response code 400 -->
+<!-- Changed | **DELETE** risks/controls/{control_id}/actions/{action_id} | Added response code 400 -->
+<!-- Changed | **DELETE** risks/controls/{control_id}/custom_control_test_questions/{custom_control_test_question_id} | Added response code 400 -->
+<!-- Changed | **GET** cases | Added response code 403 -->
+
 ## Changes in Zenya 7.9.0
 Change|Route|Remarks
 |--|--|--|
