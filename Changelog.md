@@ -5,7 +5,7 @@ This page defines all the changes that were done in the API. There is a differen
 - [Pre 7.0.0 changes](Documentation/ChangeLogs/Pre%20700.md)
 - [Breaking changes](Documentation/ChangeLogs/BreakingChanges.md)
 
-## Changes in Zenya 7.9.0.2
+## Changes in Zenya 7.9.0.3
 Change|Route|Remarks
 |--|--|--|
 Added | **POST** cases/{case_id}/case_attachments | Adds an attachment to the case itself. Upload the file first with POST cases/attachments or cases/attachments/stream.
