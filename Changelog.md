@@ -8,6 +8,34 @@ This page defines all the changes that were done in the API. There is a differen
 ## Changes in Zenya 7.9.0.2
 Change|Route|Remarks
 |--|--|--|
+Added | **POST** cases/{case_id}/case_attachments | Adds an attachment to the case itself. Upload the file first with POST cases/attachments or cases/attachments/stream.
+Added | **POST** cases/{case_id}/case_hyperlinks | Adds a hyperlink to the case itself
+Added | **POST** cases/{case_id}/notes | Adds a note to the case itself
+Added | **GET** cases/{case_id}/related_cases | Gets every case related to a case, in one list: its parent or preceding case, its sub, follow-up and split-off cases, the cases merged into it, and the cases it references (with the references of the cases merged into it) 
+Added | **GET** cases/case_attachments | Gets the attachments of cases, newest first. A case's list also contains the attachments of the cases merged into it. The file itself comes via the download routes.
+Added | **GET** cases/case_hyperlinks | Gets the hyperlinks of cases, newest first. A case's list also contains the hyperlinks of the cases merged into it.
+Added | **DELETE** cases/referenced_cases/{referenced_case_id} | Delete a reference. It is removed from both cases.
+Added | **GET** cases/settings | Gets the Flow settings
+Added | **GET** documents/document_styles | Get the styles of modern documents: one per type, ordered by type
+Added | **PATCH** documents/document_styles/{type} | Change a document style. The change applies immediately to every modern document, published ones included.
+Added | **POST** users/me/application_state | Stores a value for a key of the current user; creates the key, or replaces the value when the key already exists
+Added | **DELETE** users/me/application_state | Removes the given keys of the current user; keys without a stored value are skipped
+Changed | **GET** objects/{object_id}/scheduled_tasks | Added parameters sort_direction, sort_on
+Changed | **GET** users | Added parameter $filter
+Changed | **GET** users/me/application_state | Added parameter application_state_keys
+Changed | **GET** app_registrations | Removed parameter is_public_system_app_registration
+Changed | **GET** users/me/application_state | Removed parameter application_state_key
+Removed | **GET** cases/attachments |
+Removed | **GET** cases/hyperlinks |
+Removed | **PUT** users/me/application_state |
+<!-- Changed | **GET** users | Added response code 400 -->
+<!-- Changed | **POST** users/filter | Added response code 400 -->
+<!-- Changed | **GET** users/filter/{filter_id} | Added response code 400 -->
+<!-- Changed | **GET** users/me/application_state | Removed response code 404 -->
+
+## Changes in Zenya 7.9.0.2
+Change|Route|Remarks
+|--|--|--|
 Added | **POST** url_tokens | Issues a url token for a relative GET url. Passing the token as `?url_token=` on exactly that url authenticates the request as the current user, repeatedly, until it expires. The route's own authorization still applies.
 Added | **GET** cases/{case_id}/question_lists | Get the completed question lists linked to this case
 Added | **GET** cases/{case_id}/referenced_cases | Get the references of a case, newest first. A reference shows on both cases, each side with its own referenced_case_id. The list also contains the references of the cases merged into the case.
